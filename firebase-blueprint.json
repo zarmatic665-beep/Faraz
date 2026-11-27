@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A clothing item sold by Faraz Fashion with sizes, colors, pricing, and stock.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product display title" },
+        "description": { "type": "string", "description": "Fabric, fit, and care details" },
+        "category": { "type": "string", "enum": ["MEN", "WOMEN", "KIDS"] },
+        "subCategory": { "type": "string", "description": "Clothing subcategory such as Shirts or Dresses" },
+        "price": { "type": "number", "description": "Selling price in INR" },
+        "originalPrice": { "type": "number", "description": "Original MRP price in INR" },
+        "sizes": { "type": "array", "description": "Available sizes (S, M, L, XL, XXL)" },
+        "colors": { "type": "array", "description": "Available color names" },
+        "stock": { "type": "integer", "description": "Units currently in stock" },
+        "imageUrl": { "type": "string", "description": "Drawable key, HTTPS URL, or JPEG base64 data URI" },
+        "featured": { "type": "boolean", "description": "Whether featured on the home showcase" },
+        "active": { "type": "boolean", "description": "Whether visible to shoppers" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "description", "category", "subCategory", "price", "originalPrice", "sizes", "colors", "stock", "imageUrl", "featured", "active", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Local store address, PIN code, 5-10km delivery radius, delivery fees, and UPI settings.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "shopPinCode": { "type": "string" },
+        "shopLat": { "type": "number" },
+        "shopLng": { "type": "number" },
+        "deliveryRadiusKm": { "type": "number" },
+        "baseDeliveryFee": { "type": "number" },
+        "freeDeliveryMinOrder": { "type": "number" },
+        "estimatedDeliveryTime": { "type": "string" },
+        "serviceablePinCodes": { "type": "array" },
+        "upiId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "shopAddress", "shopPinCode", "shopLat", "shopLng", "deliveryRadiusKm", "baseDeliveryFee", "freeDeliveryMinOrder", "estimatedDeliveryTime", "serviceablePinCodes", "upiId", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by the shop owner.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["PERCENT", "FLAT"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "description", "discountType", "discountValue", "minOrderAmount", "active", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile with mobile number and saved local delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "landmark": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "phoneNumber", "addressLine", "landmark", "pinCode", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product reference for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["MEN", "WOMEN", "KIDS"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "price", "imageUrl", "category", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping bag line item with selected size, color, and quantity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "selectedSize": { "type": "string" },
+        "selectedColor": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "price", "imageUrl", "selectedSize", "selectedColor", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer clothing order with local delivery address, payment info, and tracking status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "ONLINE_UPI"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING_COD", "PAYMENT_SUBMITTED", "PAID", "FAILED", "REFUNDED"] },
+        "paymentReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLACED", "ACCEPTED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "REJECTED", "CANCELLED"] },
+        "rejectionReason": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerPhone", "deliveryAddress", "pinCode", "distanceKm", "items", "subtotal", "deliveryFee", "discountAmount", "totalAmount", "paymentMethod", "paymentStatus", "status", "estimatedDelivery", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized shop owner or staff admin UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "addedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storewide clothing product catalog."
+    },
+    "/store_config/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Local delivery radius, PIN codes, and store payment configuration."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons and offers."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and saved delivery address."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer shopping bag items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and fulfillment tracking."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified shop owner and co-admin access registry."
+    }
+  }
+}

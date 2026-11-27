@@ -1,0 +1,6 @@
+{
+  "name": "Faraz Fashion",
+  "description": "Local clothing store shopping app with Men's, Women's, and Kids' fashion, local PIN-code delivery, order tracking, and shop owner admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
